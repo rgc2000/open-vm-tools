@@ -53,7 +53,7 @@ open-vm-tools cannot run or be compiled on previous versions of Solaris due to r
 Build
 -----
 * Required packages installation for compilation
-Execute the following command to install the needed packages for compilation (not needed for runtime except libdnet and xmlsec). Packages will be pulled from IPS repository, so be sure to have configured the IPS publishers according to your Solaris version.
+Execute the following command to install the needed packages for compilation (not needed for runtime except xmlsec). Packages will be pulled from IPS repository, so be sure to have configured the IPS publishers according to your Solaris version.
 ```
 pkg install gnu-make autoconf automake libtool pkg-config gcc libdnet xmlsec solaris-desktop
 ```
