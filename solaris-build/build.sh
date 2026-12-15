@@ -12,6 +12,7 @@ export LIBRESSL_VERSION=4.4.1
 export LIBDNET_VERSION=1.11
 export CURDIR=${PWD}
 export DNETDIR=${CURDIR}/libdnet-bin
+export SSLDIR=${CURDIR}/libressl-bin
 
 TARGETOS=$(uname -s)
 
@@ -35,7 +36,7 @@ case "${TARGETOS}" in
         rm -rf libressl-${LIBRESSL_VERSION}
         tar -xf libressl-${LIBRESSL_VERSION}.tar.gz
         cd libressl-${LIBRESSL_VERSION}
-        ./configure --prefix=${CURDIR}/libressl-bin --enable-shared=no --enable-static=yes --disable-hardening CFLAGS="-fPIC"
+        ./configure --prefix=${SSLDIR} --enable-shared=no --enable-static=yes --disable-hardening CFLAGS="-fPIC"
         gmake -j 5
         gmake install
         cd ..
@@ -55,12 +56,12 @@ case "${TARGETOS}" in
         # =======  Compile open-vm-tools
 
         export DESTDIR=/tmp/vmtools-build
-        export INCLUDES="-I${CURDIR}/libressl-bin/include -I${DNETDIR}/include"
+        export INCLUDES="-I${SSLDIR}/include -I${DNETDIR}/include"
         export "PATH=${DNETDIR}/bin:$PATH"
 
         cd ../open-vm-tools
         autoreconf -i
-        ./configure --enable-silent-rules --prefix=${PREFIX} --sysconfdir=${SYSCONFDIR} --libdir=${LIBDIR} --disable-static --enable-libappmonitor --enable-vgauth --without-gtkmm4 CFLAGS="${INCLUDES} -std=gnu17" LDFLAGS="-L${CURDIR}/libressl-bin/lib -L${DNETDIR}/lib -ldnet"
+        ./configure --enable-silent-rules --prefix=${PREFIX} --sysconfdir=${SYSCONFDIR} --libdir=${LIBDIR} --disable-static --enable-libappmonitor --enable-vgauth --without-gtkmm4 CFLAGS="${INCLUDES} -std=gnu17" LDFLAGS="-L${SSLDIR}/lib -L${DNETDIR}/lib -ldnet"
         gmake -j 5
         gmake install
         cd ../solaris-build
