@@ -42,8 +42,8 @@ open-vm-tools cannot run or be compiled on previous versions of Solaris due to r
 ## Solaris 11.4 installed packages requirements
 | Build Dependencies | Runtime |
 |:------------------:|:-------:|
-| `gnu-make` | `libdnet` |
-| `autoconf` | `xmlsec` |
+| `gnu-make` | `xmlsec` |
+| `autoconf` |
 | `automake` |
 | `libtool` |
 | `pkg-config` | 
