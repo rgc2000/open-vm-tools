@@ -9,7 +9,9 @@ export LIBDIR=${PREFIX}/lib
 export LD_RUN_PATH=${LIBDIR}
 export PKG_CONFIG_PATH=/usr/lib/amd64/pkgconfig
 export LIBRESSL_VERSION=4.4.1
+export LIBDNET_VERSION=1.11
 export CURDIR=${PWD}
+export DNETDIR=${CURDIR}/libdnet-bin
 
 TARGETOS=$(uname -s)
 
@@ -38,14 +40,27 @@ case "${TARGETOS}" in
         gmake install
         cd ..
 
+        # =======  Compile libdnet
+
+        [ ! -f libdnet-${LIBDNET_VERSION}.tar.gz ] && wget --no-check-certificate http://prdownloads.sourceforge.net/libdnet/libdnet-${LIBDNET_VERSION}.tar.gz
+        rm -rf libdnet-${LIBDNET_VERSION}
+        tar -xf libdnet-${LIBDNET_VERSION}.tar.gz
+        cd libdnet-${LIBDNET_VERSION}
+        ./configure --prefix=${DNETDIR} --disable-shared --enable-static=yes --with-pic
+        /usr/gnu/bin/sed -i 's/eth-linux\$U/eth-none$U/g' src/Makefile
+        gmake -j 5
+        gmake install
+        cd ..
+
         # =======  Compile open-vm-tools
 
         export DESTDIR=/tmp/vmtools-build
-        export INCLUDES="-I${CURDIR}/libressl-bin/include"
+        export INCLUDES="-I${CURDIR}/libressl-bin/include -I${DNETDIR}/include"
+        export "PATH=${DNETDIR}/bin:$PATH"
 
         cd ../open-vm-tools
         autoreconf -i
-        ./configure --enable-silent-rules --prefix=${PREFIX} --sysconfdir=${SYSCONFDIR} --libdir=${LIBDIR} --disable-static --enable-libappmonitor --enable-vgauth CFLAGS="${INCLUDES} -std=gnu17" LDFLAGS="-L${CURDIR}/libressl-bin/lib"
+        ./configure --enable-silent-rules --prefix=${PREFIX} --sysconfdir=${SYSCONFDIR} --libdir=${LIBDIR} --disable-static --enable-libappmonitor --enable-vgauth --without-gtkmm4 CFLAGS="${INCLUDES} -std=gnu17" LDFLAGS="-L${CURDIR}/libressl-bin/lib -L${DNETDIR}/lib -ldnet"
         gmake -j 5
         gmake install
         cd ../solaris-build

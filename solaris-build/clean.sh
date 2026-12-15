@@ -17,3 +17,4 @@ rm -rf my-repository
 rm -f open-vm-tools.p5p
 rm -f open-vm-tools.crt open-vm-tools.key
 rm -rf libressl-*
+rm -rf libdnet-*
